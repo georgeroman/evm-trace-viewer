@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EVM Trace Viewer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>EVM Trace Viewer</h1>
+            <p class="subtitle">Decode and visualize EVM transaction traces</p>
+        </header>
+
+        <main>
+            <section class="input-section">
+                <div class="input-row">
+                    <div class="input-group">
+                        <label for="chainId">Chain ID</label>
+                        <input type="number" id="chainId" placeholder="1" value="1">
+                    </div>
+                    <div class="input-group flex-grow">
+                        <label for="customRpc">Custom RPC (optional)</label>
+                        <input type="text" id="customRpc" placeholder="https://...">
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="txHash">Transaction Hash</label>
+                    <input type="text" id="txHash" placeholder="0x...">
+                </div>
+                <button id="traceBtn" class="trace-btn">Trace Transaction</button>
+            </section>
+
+            <section id="status" class="status hidden"></section>
+
+            <section id="traceOutput" class="trace-output hidden">
+                <div class="trace-header">
+                    <h2>Transaction Trace</h2>
+                    <div class="trace-actions">
+                        <button id="expandAllBtn" class="action-btn">Expand All</button>
+                        <button id="collapseAllBtn" class="action-btn">Collapse All</button>
+                    </div>
+                </div>
+                <div id="traceTree" class="trace-tree"></div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Data sourced from <a href="https://chainlist.org" target="_blank">chainlist.org</a> and <a href="https://4byte.directory" target="_blank">4byte.directory</a></p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
